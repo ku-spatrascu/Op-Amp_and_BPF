@@ -1,0 +1,33 @@
+{
+  "kind": "opamp",
+  "architecture": "mesh",
+  "source": "/Users/stefan/analog_ic/bpf/simulation/opamp_mesh_calibrated.spice",
+  "source_sha256": "8e648e3cad2a59a2e35f146e8f137b6266ff36c830ea6b68dc5c6b6dad55471a",
+  "correct_key": "0100111001",
+  "blocks": [
+    "xm5_mesh",
+    "xm7_mesh"
+  ],
+  "original_reference": {
+    "gain_vv": 1080.1896208818907,
+    "unity_freq": 22741900.0,
+    "power": 8.903e-05,
+    "vout_dc": 1.7715
+  },
+  "correct_reference": {
+    "gain_vv": 1248.65,
+    "unity_freq": 25805400.0,
+    "power": 9.333706e-05,
+    "vout_dc": 0.9655837
+  },
+  "gain_tol": 0.05,
+  "freq_tol": 0.05,
+  "full_transient": false,
+  "opamp_nodes": [
+    "net2",
+    "net8",
+    "net7"
+  ],
+  "limit": 1024,
+  "original_source": "recorded baseline"
+}

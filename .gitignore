@@ -1,0 +1,38 @@
+# tools and PDK
+/gf180mcu-pdk/
+/tools/
+/xschem/
+/xschem-install/
+
+# macOS
+.DS_Store
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Simulation
+*.raw
+*.log
+*.tmp
+
+.vscode/
+.idea/
+
+# local config
+.env
+.env.local
+
+# Python dependencies
+/opamp/python/vendor/
+
+# Xschem backup files
+*.sch~
+*.sym~
+*.bak
+
+# caches
+.ipynb_checkpoints/
+.pytest_cache/

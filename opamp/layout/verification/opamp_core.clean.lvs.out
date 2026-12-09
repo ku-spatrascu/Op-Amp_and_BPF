@@ -1,0 +1,75 @@
+Logging to file "/Users/stefan/mbg/runs/20261205-174610-layout_generate-4d80/opamp_core.clean.lvs.out" enabled
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Circuit pfet_03v3 contains no devices.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Circuit nfet_03v3 contains no devices.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+
+Contents of circuit 1:  Circuit: 'opamp_core'
+Circuit opamp_core contains 8 device instances.
+  Class: nfet_03v3            instances:   5
+  Class: pfet_03v3            instances:   3
+Circuit contains 9 nets.
+Contents of circuit 2:  Circuit: 'opamp_core'
+Circuit opamp_core contains 8 device instances.
+  Class: nfet_03v3            instances:   5
+  Class: pfet_03v3            instances:   3
+Circuit contains 9 nets.
+
+Circuit 1 contains 8 devices, Circuit 2 contains 8 devices.
+Circuit 1 contains 9 nets,    Circuit 2 contains 9 nets.
+
+Subcircuit summary:
+Circuit 1: opamp_core                      |Circuit 2: opamp_core                      
+-------------------------------------------|-------------------------------------------
+pfet_03v3 (3)                              |pfet_03v3 (3)                              
+nfet_03v3 (5)                              |nfet_03v3 (5)                              
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 9                          |Number of nets: 9                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: opamp_core                      |Circuit 2: opamp_core                      
+-------------------------------------------|-------------------------------------------
+VINP                                       |VINP                                       
+VINN                                       |VINN                                       
+GND                                        |GND                                        
+VOUT                                       |VOUT                                       
+VDD                                        |VDD                                        
+IBIAS                                      |IBIAS                                      
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes opamp_core and opamp_core are equivalent.
+
+Final result: 
+Circuits match uniquely.
+.

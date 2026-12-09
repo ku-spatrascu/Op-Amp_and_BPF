@@ -1,0 +1,12 @@
+* AREA ESTIMATE ONLY; conventional bodies; no capacitors/testbench
+* Not electrically equivalent to calibrated independently biased schematic
+.subckt opamp_original_std_core GND VOUT VDD IBIAS VINP VINN
+XM1 net6 VINN net3 GND nfet_03v3 W=0.88u L=0.56u nf=1
+XM2 net4 VINP net3 GND nfet_03v3 W=0.88u L=0.56u nf=1
+XM3 net6 net6 VDD VDD pfet_03v3 W=0.88u L=0.56u nf=1
+XM4 net3 IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM5 IBIAS IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM6 VOUT net4 VDD VDD pfet_03v3 W=0.88u L=0.28u nf=1
+XM7 VOUT IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM8 net4 net6 VDD VDD pfet_03v3 W=0.88u L=0.56u nf=1
+.ends opamp_original_std_core

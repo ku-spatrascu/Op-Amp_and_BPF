@@ -1,0 +1,16 @@
+{
+  "keys_tested": 1024,
+  "complete": true,
+  "counts": {
+    "original:reject": 1012,
+    "correct:match": 3,
+    "correct:reject": 1021,
+    "original:match": 12
+  },
+  "incorrect_only": {
+    "original:reject": 1011,
+    "correct:reject": 1021,
+    "correct:match": 2,
+    "original:match": 12
+  }
+}

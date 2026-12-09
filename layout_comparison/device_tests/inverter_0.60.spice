@@ -1,0 +1,5 @@
+* Minimum width layout test
+.subckt inverter VDD GND A Y
+XM1 Y A GND GND nfet_03v3 W=0.60u L=0.28u nf=1
+XM2 Y A VDD VDD pfet_03v3 W=0.60u L=0.28u nf=1
+.ends inverter

@@ -1,0 +1,12 @@
+* MOS-only layout core; external testbench and capacitors omitted
+* Source: /Users/stefan/analog_ic/opamp/simulation/opamp_optimized.spice
+.subckt opamp_original_core GND VOUT IBIAS_SRC IBIAS VINP VINN
+XM1 net6 VINN net3 GND nfet_03v3 W=0.88u L=0.56u nf=1
+XM2 net4 VINP net3 GND nfet_03v3 W=0.88u L=0.56u nf=1
+XM3 net6 net6 IBIAS_SRC IBIAS_SRC pfet_03v3 W=0.88u L=0.56u nf=1
+XM4 net3 IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM5 IBIAS IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM6 VOUT net4 IBIAS_SRC IBIAS_SRC pfet_03v3 W=0.88u L=0.28u nf=1
+XM7 VOUT IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM8 net4 net6 IBIAS_SRC IBIAS_SRC pfet_03v3 W=0.88u L=0.56u nf=1
+.ends opamp_original_core

@@ -1,0 +1,14 @@
+* GF180MCU op-amp MOS core for layout testing
+.subckt opamp_core VDD GND VINP VINN VOUT IBIAS
+
+XM1 net6 VINP net3 GND nfet_03v3 W=0.88u L=0.56u nf=1
+XM2 net4 VINN net3 GND nfet_03v3 W=0.88u L=0.56u nf=1
+XM3 net6 net6 VDD VDD pfet_03v3 W=0.88u L=0.56u nf=1
+XM4 net4 net6 VDD VDD pfet_03v3 W=0.88u L=0.56u nf=1
+
+XM5 net3 IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM6 IBIAS IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+XM7 VOUT net4 VDD VDD pfet_03v3 W=0.88u L=0.28u nf=1
+XM8 VOUT IBIAS GND GND nfet_03v3 W=0.88u L=0.28u nf=1
+
+.ends opamp_core

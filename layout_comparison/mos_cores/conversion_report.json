@@ -1,0 +1,450 @@
+{
+  "designs": {
+    "opamp_original_core": {
+      "source": "/Users/stefan/analog_ic/opamp/simulation/opamp_optimized.spice",
+      "source_sha256": "301f57ef2272db3266360a9294b82460e7aed8eb7b49482635790c98b9c75cec",
+      "schematic_mos": 8,
+      "layout_mos": 8,
+      "total_width_um": "7.04",
+      "keys": {},
+      "ports": [
+        "GND",
+        "VOUT",
+        "IBIAS_SRC",
+        "IBIAS",
+        "VINP",
+        "VINN"
+      ],
+      "body_nets": {
+        "nfet_03v3": [
+          "GND"
+        ],
+        "pfet_03v3": [
+          "IBIAS_SRC"
+        ]
+      },
+      "splits": [],
+      "omitted": [
+        "I0 net5 net1 0.0000096",
+        "V1 net5 GND 3",
+        "C1 net2 net4 300f m=1",
+        "C2 net2 GND 10f m=1",
+        "V2 net8 GND DC 1.2 AC 0.5 180",
+        "V3 net7 GND DC 1.2 AC 0.5"
+      ],
+      "note": "MOS-only area estimate; width splitting changes diffusion/parasitics; no body nets merged."
+    },
+    "opamp_vector_core": {
+      "source": "/Users/stefan/analog_ic/bpf/simulation/opamp_vector_calibrated.spice",
+      "source_sha256": "b149189b3d62d3110f05ba2c61d14e1b168f6995d35a2c962e1b9bbb09ba7b5a",
+      "schematic_mos": 76,
+      "layout_mos": 76,
+      "total_width_um": "22.000",
+      "keys": {
+        "xm5": "01001",
+        "xm7": "11001"
+      },
+      "ports": [
+        "GND",
+        "VOUT",
+        "IBIAS_SRC",
+        "IBIAS",
+        "VINP",
+        "VINN",
+        "V5",
+        "V4",
+        "VBN",
+        "VBP",
+        "KEY_XM5_0",
+        "KEY_XM5_1",
+        "KEY_XM5_2",
+        "KEY_XM5_3",
+        "KEY_XM5_4",
+        "KEY_XM7_0",
+        "KEY_XM7_1",
+        "KEY_XM7_2",
+        "KEY_XM7_3",
+        "KEY_XM7_4"
+      ],
+      "body_nets": {
+        "nfet_03v3": [
+          "GND",
+          "VBN"
+        ],
+        "pfet_03v3": [
+          "V4",
+          "V5",
+          "VBP"
+        ]
+      },
+      "splits": [],
+      "omitted": [
+        "I0 net5 net1 8.25u",
+        "V1 net5 GND 3",
+        "C1 net2 net4 300f m=1",
+        "C2 net2 GND 10f m=1",
+        "V2 net8 GND DC 1.2 AC 0.5 180",
+        "V3 net7 GND DC 1.2 AC 0.5",
+        "VK net10 GND 3",
+        "V5 net9 GND 3",
+        "VK1 net11 GND 3",
+        "V4 net12 GND 3",
+        "VBN net13 GND -0.1",
+        "VBP net14 GND 3"
+      ],
+      "note": "MOS-only area estimate; width splitting changes diffusion/parasitics; no body nets merged."
+    },
+    "opamp_mesh_core": {
+      "source": "/Users/stefan/analog_ic/bpf/simulation/opamp_mesh_calibrated.spice",
+      "source_sha256": "8e648e3cad2a59a2e35f146e8f137b6266ff36c830ea6b68dc5c6b6dad55471a",
+      "schematic_mos": 76,
+      "layout_mos": 76,
+      "total_width_um": "31.9035",
+      "keys": {
+        "xm7": "11001",
+        "xm5": "01001"
+      },
+      "ports": [
+        "GND",
+        "VOUT",
+        "IBIAS_SRC",
+        "IBIAS",
+        "VINP",
+        "VINN",
+        "V5",
+        "V4",
+        "VBN",
+        "VBP",
+        "KEY_XM5_0",
+        "KEY_XM5_1",
+        "KEY_XM5_2",
+        "KEY_XM5_3",
+        "KEY_XM5_4",
+        "KEY_XM7_0",
+        "KEY_XM7_1",
+        "KEY_XM7_2",
+        "KEY_XM7_3",
+        "KEY_XM7_4"
+      ],
+      "body_nets": {
+        "nfet_03v3": [
+          "GND",
+          "VBN"
+        ],
+        "pfet_03v3": [
+          "V4",
+          "V5",
+          "VBP"
+        ]
+      },
+      "splits": [],
+      "omitted": [
+        "I0 net5 net1 11.258u",
+        "V1 net5 GND 3",
+        "C1 net2 net4 300f m=1",
+        "C2 net2 GND 10f m=1",
+        "V2 net8 GND DC 1.2 AC 0.5 180",
+        "V3 net7 GND DC 1.2 AC 0.5",
+        "VK net10 GND 3",
+        "V5 net9 GND 3",
+        "VK1 net11 GND 3",
+        "V4 net12 GND 3.0363",
+        "VBN net14 GND -0.0773",
+        "VBP net13 GND 3"
+      ],
+      "note": "MOS-only area estimate; width splitting changes diffusion/parasitics; no body nets merged."
+    },
+    "bpf_original_core": {
+      "source": "/Users/stefan/analog_ic/bpf/simulation/bpf_original.spice",
+      "source_sha256": "8b2be6baa2237a4ccbbde575c77988d3adfb2a4c11ed3c3c745d383f9a2e4129",
+      "schematic_mos": 16,
+      "layout_mos": 20,
+      "total_width_um": "112.2",
+      "keys": {},
+      "ports": [
+        "GND",
+        "VOUT",
+        "VBP",
+        "VDD",
+        "VG3",
+        "VB",
+        "VB1",
+        "VG2",
+        "VG1",
+        "VIN",
+        "VB2"
+      ],
+      "body_nets": {
+        "nfet_03v3": [
+          "GND"
+        ],
+        "pfet_03v3": [
+          "VBP"
+        ]
+      },
+      "splits": [
+        {
+          "device": "xm5",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm6",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm7",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm8",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        }
+      ],
+      "omitted": [
+        "VBP net7 GND 3",
+        "VDD net9 GND 3",
+        "VG3 vg3 GND 1.328",
+        "VB vb GND 1.055",
+        "VB1 vb1 GND 1.850",
+        "VG2 vg2 GND 1.329",
+        "VG1 vg1 GND 1.224",
+        "C1 net10 net8 7f m=1",
+        "VIN net11 GND DC 0 AC 1m PULSE(0 1m 1n 10p 10p 100p 100n)",
+        "RIN net11 GND 1k m=1",
+        "ROUT net12 GND 1k m=1",
+        "VB2 vb2 GND 0.25"
+      ],
+      "note": "MOS-only area estimate; width splitting changes diffusion/parasitics; no body nets merged."
+    },
+    "bpf_vector_core": {
+      "source": "/Users/stefan/analog_ic/bpf/simulation/bpf_vector_calibrated.spice",
+      "source_sha256": "5ae11a88b1a10239f363605e905e44b50143bad6221f40df80b83c3a80566a70",
+      "schematic_mos": 84,
+      "layout_mos": 88,
+      "total_width_um": "134.043",
+      "keys": {
+        "bpf13": "01001",
+        "bpf10": "11001"
+      },
+      "ports": [
+        "GND",
+        "VOUT",
+        "VBP",
+        "VDD",
+        "VG3",
+        "VB",
+        "VB1",
+        "VG2",
+        "VG1",
+        "VIN",
+        "VB2",
+        "KEY_BPF10_0",
+        "KEY_BPF10_1",
+        "KEY_BPF10_2",
+        "KEY_BPF10_3",
+        "KEY_BPF10_4",
+        "KEY_BPF13_0",
+        "KEY_BPF13_1",
+        "KEY_BPF13_2",
+        "KEY_BPF13_3",
+        "KEY_BPF13_4"
+      ],
+      "body_nets": {
+        "nfet_03v3": [
+          "GND"
+        ],
+        "pfet_03v3": [
+          "VBP",
+          "VDD"
+        ]
+      },
+      "splits": [
+        {
+          "device": "xm5",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm6",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm7",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm8",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        }
+      ],
+      "omitted": [
+        "VBP net7 GND 3",
+        "VDD net9 GND 3",
+        "VG3 vg3 GND 1.328",
+        "VB vb GND 1.032",
+        "VB1 vb1 GND 1.850",
+        "VG2 vg2 GND 1.3242",
+        "VG1 vg1 GND 1.224",
+        "C1 net10 net8 7f m=1",
+        "VIN net11 GND DC 0 AC 1m PULSE(0 1m 1n 10p 10p 100p 1u)",
+        "RIN net11 GND 1k m=1",
+        "ROUT net12 GND 1k m=1",
+        "VB2 vb2 GND 0.114",
+        "VK2 net13 GND 3",
+        "VK3 net14 GND 3"
+      ],
+      "note": "MOS-only area estimate; width splitting changes diffusion/parasitics; no body nets merged."
+    },
+    "bpf_mesh_core": {
+      "source": "/Users/stefan/analog_ic/bpf/simulation/bpf_mesh_calibrated.spice",
+      "source_sha256": "e875f10ab1f4301cbd99a3efa90912a9197503e13cebe7b2e14ac0bf3585848b",
+      "schematic_mos": 84,
+      "layout_mos": 92,
+      "total_width_um": "202.85",
+      "keys": {
+        "bpf13": "01001",
+        "bpf10": "11001"
+      },
+      "ports": [
+        "GND",
+        "VOUT",
+        "VBP",
+        "VDD",
+        "VG3",
+        "VB",
+        "VB1",
+        "VG2",
+        "VG1",
+        "VIN",
+        "VB2",
+        "KEY_BPF10_0",
+        "KEY_BPF10_1",
+        "KEY_BPF10_2",
+        "KEY_BPF10_3",
+        "KEY_BPF10_4",
+        "KEY_BPF13_0",
+        "KEY_BPF13_1",
+        "KEY_BPF13_2",
+        "KEY_BPF13_3",
+        "KEY_BPF13_4"
+      ],
+      "body_nets": {
+        "nfet_03v3": [
+          "GND"
+        ],
+        "pfet_03v3": [
+          "VBP",
+          "VDD"
+        ]
+      },
+      "splits": [
+        {
+          "device": "xm5",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm6",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm7",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "xm8",
+          "original_um": "12",
+          "parts_um": [
+            "6.000",
+            "6.000"
+          ]
+        },
+        {
+          "device": "x1__xm2",
+          "original_um": "11.25",
+          "parts_um": [
+            "5.625",
+            "5.625"
+          ]
+        },
+        {
+          "device": "x2__xm52",
+          "original_um": "22.4",
+          "parts_um": [
+            "7.466",
+            "7.466",
+            "7.468"
+          ]
+        },
+        {
+          "device": "x2__xm54",
+          "original_um": "16",
+          "parts_um": [
+            "8.000",
+            "8.000"
+          ]
+        }
+      ],
+      "omitted": [
+        "VBP net7 GND 3",
+        "VDD net9 GND 3",
+        "VG3 vg3 GND 1.328",
+        "VB vb GND 1.0499",
+        "VB1 vb1 GND 1.8486",
+        "VG2 vg2 GND 1.329",
+        "VG1 vg1 GND 1.2098",
+        "C1 net10 net8 7f m=1",
+        "VIN net11 GND DC 0 AC 1m PULSE(0 1m 1n 10p 10p 100p 1u)",
+        "RIN net11 GND 1k m=1",
+        "ROUT net12 GND 1k m=1",
+        "VB2 vb2 GND 0.19478",
+        "VK net13 GND 3",
+        "VK2 net14 GND 3"
+      ],
+      "note": "MOS-only area estimate; width splitting changes diffusion/parasitics; no body nets merged."
+    }
+  },
+  "failures": {}
+}

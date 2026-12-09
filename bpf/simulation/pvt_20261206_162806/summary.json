@@ -1,0 +1,69 @@
+{
+  "completed": 450,
+  "planned": 450,
+  "complete": true,
+  "by_design": {
+    "opamp_original": {
+      "tested": 75,
+      "status_measured": 75,
+      "own_nominal_match": 3,
+      "same_pvt_original_match": 75,
+      "settling_not_tested": 75,
+      "own_nominal_reject": 72
+    },
+    "opamp_vector": {
+      "tested": 75,
+      "status_measured": 75,
+      "own_nominal_match": 1,
+      "same_pvt_original_reject": 75,
+      "settling_not_tested": 75,
+      "own_nominal_reject": 74
+    },
+    "opamp_mesh": {
+      "tested": 75,
+      "status_measured": 75,
+      "own_nominal_match": 5,
+      "same_pvt_original_reject": 75,
+      "settling_not_tested": 75,
+      "own_nominal_reject": 70
+    },
+    "bpf_original": {
+      "tested": 75,
+      "status_measured": 44,
+      "own_nominal_match": 1,
+      "same_pvt_original_match": 44,
+      "settling_settled": 44,
+      "own_nominal_reject": 43,
+      "status_unsettled": 31,
+      "own_nominal_unsettled": 31,
+      "same_pvt_original_reference_unsettled": 31,
+      "settling_unsettled": 31
+    },
+    "bpf_vector": {
+      "tested": 75,
+      "status_measured": 50,
+      "own_nominal_match": 1,
+      "same_pvt_original_reject": 42,
+      "settling_settled": 50,
+      "own_nominal_reject": 49,
+      "status_unsettled": 25,
+      "own_nominal_unsettled": 25,
+      "same_pvt_original_reference_unsettled": 31,
+      "settling_unsettled": 25,
+      "same_pvt_original_match": 2
+    },
+    "bpf_mesh": {
+      "tested": 75,
+      "status_measured": 44,
+      "own_nominal_match": 1,
+      "same_pvt_original_reject": 42,
+      "settling_settled": 44,
+      "own_nominal_reject": 43,
+      "status_unsettled": 31,
+      "own_nominal_unsettled": 31,
+      "same_pvt_original_reference_unsettled": 31,
+      "settling_unsettled": 31,
+      "same_pvt_original_unsettled": 2
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "opamp",
+  "architecture": "vector",
+  "source": "/Users/stefan/analog_ic/bpf/simulation/opamp_vector_calibrated.spice",
+  "source_sha256": "b149189b3d62d3110f05ba2c61d14e1b168f6995d35a2c962e1b9bbb09ba7b5a",
+  "correct_key": "0100111001",
+  "blocks": [
+    "xm5_vector",
+    "xm7_vector"
+  ],
+  "original_reference": {
+    "gain_vv": 1080.1896208818907,
+    "unity_freq": 22741900.0,
+    "power": 8.903e-05,
+    "vout_dc": 1.7715
+  },
+  "correct_reference": {
+    "gain_vv": 812.389,
+    "unity_freq": 21376300.0,
+    "power": 8.588587e-05,
+    "vout_dc": 2.409875
+  },
+  "gain_tol": 0.05,
+  "freq_tol": 0.05,
+  "full_transient": false,
+  "opamp_nodes": [
+    "net2",
+    "net8",
+    "net7"
+  ],
+  "limit": 1024,
+  "original_source": "recorded baseline"
+}

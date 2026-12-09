@@ -1,0 +1,49 @@
+{
+  "completed": 6,
+  "planned": 6,
+  "complete": true,
+  "by_design": {
+    "opamp_original": {
+      "tested": 1,
+      "status_measured": 1,
+      "own_nominal_match": 1,
+      "same_pvt_original_match": 1,
+      "settling_not_tested": 1
+    },
+    "opamp_vector": {
+      "tested": 1,
+      "status_measured": 1,
+      "own_nominal_match": 1,
+      "same_pvt_original_reject": 1,
+      "settling_not_tested": 1
+    },
+    "opamp_mesh": {
+      "tested": 1,
+      "status_measured": 1,
+      "own_nominal_match": 1,
+      "same_pvt_original_reject": 1,
+      "settling_not_tested": 1
+    },
+    "bpf_original": {
+      "tested": 1,
+      "status_measured": 1,
+      "own_nominal_match": 1,
+      "same_pvt_original_match": 1,
+      "settling_settled": 1
+    },
+    "bpf_vector": {
+      "tested": 1,
+      "status_measured": 1,
+      "own_nominal_match": 1,
+      "same_pvt_original_reject": 1,
+      "settling_settled": 1
+    },
+    "bpf_mesh": {
+      "tested": 1,
+      "status_measured": 1,
+      "own_nominal_match": 1,
+      "same_pvt_original_reject": 1,
+      "settling_settled": 1
+    }
+  }
+}

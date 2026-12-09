@@ -1,0 +1,37 @@
+{
+  "kind": "bpf",
+  "architecture": "vector",
+  "source": "/Users/stefan/analog_ic/bpf/simulation/bpf_vector_calibrated.spice",
+  "source_sha256": "5ae11a88b1a10239f363605e905e44b50143bad6221f40df80b83c3a80566a70",
+  "correct_key": "1100101001",
+  "blocks": [
+    "bpf10_vector",
+    "bpf13_vector"
+  ],
+  "original_reference": {
+    "peak_gain": 21.2182,
+    "center_freq": 2226730000.0,
+    "bandwidth": 63537000.0,
+    "power": 0.008299896
+  },
+  "correct_reference": {
+    "peak_gain": 22.8346,
+    "center_freq": 2131410000.0,
+    "bandwidth": 44283000.0,
+    "power": 0.008188736,
+    "quality_factor": 48.13152,
+    "residual_pp": 4.03212e-11,
+    "residual_left": 4.77569e-11,
+    "residual_right": 7.66673e-11
+  },
+  "gain_tol": 0.05,
+  "freq_tol": 0.05,
+  "full_transient": false,
+  "opamp_nodes": [
+    "net2",
+    "net8",
+    "net7"
+  ],
+  "limit": 1024,
+  "original_source": "recorded baseline"
+}

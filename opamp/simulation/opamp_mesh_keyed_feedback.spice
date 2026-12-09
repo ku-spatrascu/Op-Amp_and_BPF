@@ -1,0 +1,169 @@
+** sch_path: /Users/stefan/analog_ic/opamp/opamp_mesh.sch
+**.subckt opamp_mesh
+XM1 net6 net7 net3 GND nmos_3p3 L=0.56u W=0.88u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM2 net4 net8 net3 GND nmos_3p3 L=0.56u W=0.88u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM3 net6 net6 net5 net5 pmos_3p3 L=0.56u W=0.88u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM6 net1 net1 GND GND nmos_3p3 L=0.28u W=0.88u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM8 net2 net1 GND GND nmos_3p3 L=0.28u W=0.88u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+I0 net5 net1 7.0239u
+V1 net5 GND 3
+C1 net2 net4 300f m=1
+C2 net2 GND 10f m=1
+XM4 net4 net6 net5 net5 pmos_3p3 L=0.56u W=0.88u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+V2 net8 GND DC 1.2 AC 0.5 180
+V3 net7 GND DC 1.2 AC 0.5
+VK net10 GND 3
+V5 net9 GND 3
+VK1 net11 GND 3
+V4 net12 GND 3
+x1 net12 net11 net11 net12 net4 GND net2 GND net11 GND net5 xm7_mesh
+x2 net9 GND net10 GND net1 GND net3 GND net10 GND GND xm5_mesh
+**** begin user architecture code
+
+.include /Users/stefan/analog_ic/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest/models/ngspice/design.ngspice
+.lib /Users/stefan/analog_ic/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest/models/ngspice/sm141064.ngspice typical
+
+
+.control
+op
+
+print v(net5) v(net1) v(net3)
+print v(net6) v(net4) v(net2)
+print i(v1)
+
+ac dec 100 10 1e9
+
+let open_loop = -v(net2)/v(net7)
+let gain_mag = mag(open_loop)
+let gain_db = db(open_loop)
+
+meas ac gain_vv FIND gain_mag AT=10
+meas ac gain_db_10hz FIND gain_db AT=10
+meas ac unity_freq WHEN gain_db=0 FALL=1
+
+.endc
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  xm7_mesh.sym # of pins=11
+** sym_path: /Users/stefan/analog_ic/opamp/xm7_mesh.sym
+** sch_path: /Users/stefan/analog_ic/opamp/xm7_mesh.sch
+.subckt xm7_mesh VDD K0 K1 B G K2 D K3 K4 VSS S
+*.ipin G
+*.iopin S
+*.iopin D
+*.iopin B
+*.iopin VDD
+*.iopin VSS
+*.ipin K0
+*.ipin K1
+*.ipin K2
+*.ipin K3
+*.ipin K4
+x1 G net3 K0 net2 VDD VSS key_mux
+x2 G net3 K1 net1 VDD VSS key_mux
+x3 G net3 K2 net5 VDD VSS key_mux
+x4 G S K3 net6 VDD VSS key_mux
+x5 G S K4 net7 VDD VSS key_mux
+XM1 D net2 net3 B pmos_3p3 L=0.28u W=8.9646u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM2 D net1 net3 B pmos_3p3 L=0.28u W=5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM3 D net5 net3 B pmos_3p3 L=0.28u W=17u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM4 net3 net6 S B pmos_3p3 L=0.28u W=8u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM5 net3 net7 S B pmos_3p3 L=0.28u W=23.7944u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  xm5_mesh.sym # of pins=11
+** sym_path: /Users/stefan/analog_ic/opamp/xm5_mesh.sym
+** sch_path: /Users/stefan/analog_ic/opamp/xm5_mesh.sch
+.subckt xm5_mesh VDD K0 K1 B G K2 D K3 K4 VSS S
+*.ipin G
+*.iopin S
+*.iopin D
+*.iopin B
+*.iopin VDD
+*.iopin VSS
+*.ipin K0
+*.ipin K1
+*.ipin K2
+*.ipin K3
+*.ipin K4
+XM50 D net2 net3 B nmos_3p3 L=0.28u W=0.5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM51 D net1 net3 B nmos_3p3 L=0.28u W=1.9195u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM52 D net5 net3 B nmos_3p3 L=0.28u W=0.5u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM53 net3 net6 S B nmos_3p3 L=0.28u W=2u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM54 net3 net7 S B nmos_3p3 L=0.28u W=1.625u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+x1 G net3 K0 net2 VDD VSS key_mux
+x2 G net3 K1 net1 VDD VSS key_mux
+x3 G net3 K2 net5 VDD VSS key_mux
+x4 G S K3 net6 VDD VSS key_mux
+x5 G S K4 net7 VDD VSS key_mux
+.ends
+
+
+* expanding   symbol:  key_mux.sym # of pins=6
+** sym_path: /Users/stefan/analog_ic/opamp/key_mux.sym
+** sch_path: /Users/stefan/analog_ic/opamp/key_mux.sch
+.subckt key_mux BIAS OFF K OUT VDD VSS
+*.ipin K
+*.opin OUT
+*.iopin VDD
+*.ipin OFF
+*.ipin BIAS
+*.iopin VSS
+x1 VDD net1 K VSS cmos_inverter
+x2 VDD net1 OUT BIAS VSS K transmission_gate
+x3 VDD K OUT OFF VSS net1 transmission_gate
+.ends
+
+
+* expanding   symbol:  cmos_inverter.sym # of pins=4
+** sym_path: /Users/stefan/analog_ic/opamp/cmos_inverter.sym
+** sch_path: /Users/stefan/analog_ic/opamp/cmos_inverter.sch
+.subckt cmos_inverter VDD KB K VSS
+*.ipin K
+*.iopin VSS
+*.opin KB
+*.iopin VDD
+XM14 KB K VSS VSS nmos_3p3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM15 KB K VDD VDD pmos_3p3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+.ends
+
+
+* expanding   symbol:  transmission_gate.sym # of pins=6
+** sym_path: /Users/stefan/analog_ic/opamp/transmission_gate.sym
+** sch_path: /Users/stefan/analog_ic/opamp/transmission_gate.sch
+.subckt transmission_gate VDD ENB B A VSS EN
+*.ipin ENB
+*.ipin EN
+*.iopin B
+*.iopin VSS
+*.iopin VDD
+*.iopin A
+XM11 A ENB B VDD pmos_3p3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+XM1 B EN A VSS nmos_3p3 L=0.28u W=0.22u nf=1 ad='int((nf+1)/2) * W/nf * 0.18u' as='int((nf+2)/2) * W/nf * 0.18u' pd='2*int((nf+1)/2) * (W/nf + 0.18u)'
++ ps='2*int((nf+2)/2) * (W/nf + 0.18u)' nrd='0.18u / W' nrs='0.18u / W' sa=0 sb=0 sd=0 m=1
+.ends
+
+.GLOBAL GND
+.end

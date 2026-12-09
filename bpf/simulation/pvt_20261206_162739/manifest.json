@@ -1,0 +1,83 @@
+{
+  "planned_simulations": 6,
+  "conditions": [
+    [
+      "typical",
+      3.0,
+      27.0
+    ]
+  ],
+  "nominal": [
+    "typical",
+    3.0,
+    27.0
+  ],
+  "scope": "schematic, native correct keys, deterministic MOS corners, fixed low-side and gate/current biases, high-side rails track VDD at fixed nominal offsets; no recalibration",
+  "power_definition": "BPF VDD+VBP only; opamp inherited key_test DC-source power",
+  "sources": {
+    "opamp_original": {
+      "path": "/Users/stefan/analog_ic/opamp/simulation/opamp_optimized.spice",
+      "sha256": "301f57ef2272db3266360a9294b82460e7aed8eb7b49482635790c98b9c75cec",
+      "tracking_rails_nominal_v": {
+        "v1": 3.0
+      }
+    },
+    "opamp_vector": {
+      "path": "/Users/stefan/analog_ic/bpf/simulation/opamp_vector_calibrated.spice",
+      "sha256": "b149189b3d62d3110f05ba2c61d14e1b168f6995d35a2c962e1b9bbb09ba7b5a",
+      "tracking_rails_nominal_v": {
+        "v1": 3.0,
+        "v4": 3.0,
+        "v5": 3.0,
+        "vbp": 3.0,
+        "vk": 3.0,
+        "vk1": 3.0
+      }
+    },
+    "opamp_mesh": {
+      "path": "/Users/stefan/analog_ic/bpf/simulation/opamp_mesh_calibrated.spice",
+      "sha256": "8e648e3cad2a59a2e35f146e8f137b6266ff36c830ea6b68dc5c6b6dad55471a",
+      "tracking_rails_nominal_v": {
+        "v1": 3.0,
+        "v4": 3.0363,
+        "v5": 3.0,
+        "vbp": 3.0,
+        "vk": 3.0,
+        "vk1": 3.0
+      }
+    },
+    "bpf_original": {
+      "path": "/Users/stefan/analog_ic/bpf/simulation/bpf_original.spice",
+      "sha256": "8b2be6baa2237a4ccbbde575c77988d3adfb2a4c11ed3c3c745d383f9a2e4129",
+      "tracking_rails_nominal_v": {
+        "vbp": 3.0,
+        "vdd": 3.0
+      }
+    },
+    "bpf_vector": {
+      "path": "/Users/stefan/analog_ic/bpf/simulation/bpf_vector_calibrated.spice",
+      "sha256": "5ae11a88b1a10239f363605e905e44b50143bad6221f40df80b83c3a80566a70",
+      "tracking_rails_nominal_v": {
+        "vbp": 3.0,
+        "vdd": 3.0,
+        "vk2": 3.0,
+        "vk3": 3.0
+      }
+    },
+    "bpf_mesh": {
+      "path": "/Users/stefan/analog_ic/bpf/simulation/bpf_mesh_calibrated.spice",
+      "sha256": "e875f10ab1f4301cbd99a3efa90912a9197503e13cebe7b2e14ac0bf3585848b",
+      "tracking_rails_nominal_v": {
+        "vbp": 3.0,
+        "vdd": 3.0,
+        "vk": 3.0,
+        "vk2": 3.0
+      }
+    }
+  },
+  "opamp_nodes": [
+    "net2",
+    "net8",
+    "net7"
+  ]
+}

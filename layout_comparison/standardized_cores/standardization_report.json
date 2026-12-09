@@ -1,0 +1,830 @@
+{
+  "opamp_original_std_core": {
+    "physical_mos": 8,
+    "counts": {
+      "nfet_03v3": 5,
+      "pfet_03v3": 3
+    },
+    "ports": [
+      "GND",
+      "VOUT",
+      "VDD",
+      "IBIAS",
+      "VINP",
+      "VINN"
+    ],
+    "supply_aliases": {
+      "ibias_src": "VDD"
+    },
+    "retained_auxiliary_supplies": {},
+    "body_changes": [
+      [
+        "XM3",
+        "IBIAS_SRC",
+        "VDD"
+      ],
+      [
+        "XM6",
+        "IBIAS_SRC",
+        "VDD"
+      ],
+      [
+        "XM8",
+        "IBIAS_SRC",
+        "VDD"
+      ]
+    ],
+    "width_changes": [],
+    "original_width_um": "7.04",
+    "standardized_width_um": "7.04",
+    "minimum_width_um": "0.22",
+    "removed_ports": [
+      "IBIAS_SRC"
+    ]
+  },
+  "opamp_vector_std_core": {
+    "physical_mos": 76,
+    "counts": {
+      "nfet_03v3": 39,
+      "pfet_03v3": 37
+    },
+    "ports": [
+      "GND",
+      "VOUT",
+      "VDD",
+      "IBIAS",
+      "VINP",
+      "VINN",
+      "KEY_XM5_0",
+      "KEY_XM5_1",
+      "KEY_XM5_2",
+      "KEY_XM5_3",
+      "KEY_XM5_4",
+      "KEY_XM7_0",
+      "KEY_XM7_1",
+      "KEY_XM7_2",
+      "KEY_XM7_3",
+      "KEY_XM7_4"
+    ],
+    "supply_aliases": {
+      "ibias_src": "VDD",
+      "v4": "VDD",
+      "v5": "VDD"
+    },
+    "retained_auxiliary_supplies": {},
+    "body_changes": [
+      [
+        "XM1",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM2",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM3",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM4",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM5",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM6",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM7",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM8",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM9",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM10",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM11",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM13",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM14",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM16",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM19",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM20",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM22",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM25",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM26",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM28",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM31",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM32",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM34",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM37",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM38",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM40",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM43",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM44",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM46",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM49",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM50",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM52",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM55",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM56",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM58",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM61",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM62",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM64",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM67",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM68",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM70",
+        "V4",
+        "VDD"
+      ],
+      [
+        "XM72",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM73",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM74",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM75",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM76",
+        "VBP",
+        "VDD"
+      ]
+    ],
+    "width_changes": [],
+    "original_width_um": "22.000",
+    "standardized_width_um": "22.000",
+    "minimum_width_um": "0.22",
+    "removed_ports": [
+      "IBIAS_SRC",
+      "V5",
+      "V4",
+      "VBN",
+      "VBP"
+    ]
+  },
+  "opamp_mesh_std_core": {
+    "physical_mos": 76,
+    "counts": {
+      "nfet_03v3": 39,
+      "pfet_03v3": 37
+    },
+    "ports": [
+      "GND",
+      "VOUT",
+      "VDD",
+      "IBIAS",
+      "VINP",
+      "VINN",
+      "V4",
+      "KEY_XM5_0",
+      "KEY_XM5_1",
+      "KEY_XM5_2",
+      "KEY_XM5_3",
+      "KEY_XM5_4",
+      "KEY_XM7_0",
+      "KEY_XM7_1",
+      "KEY_XM7_2",
+      "KEY_XM7_3",
+      "KEY_XM7_4"
+    ],
+    "supply_aliases": {
+      "ibias_src": "VDD",
+      "v5": "VDD"
+    },
+    "retained_auxiliary_supplies": {
+      "V4": "V4 net12 GND 3.0363"
+    },
+    "body_changes": [
+      [
+        "XM1",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM2",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM3",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM4",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM5",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM6",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM37",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM38",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM39",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM40",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM41",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM42",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM43",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM44",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM45",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM46",
+        "VBN",
+        "GND"
+      ],
+      [
+        "XM48",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM49",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM51",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM54",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM55",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM57",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM60",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM61",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM63",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM66",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM67",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM69",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM72",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM73",
+        "V5",
+        "VDD"
+      ],
+      [
+        "XM75",
+        "V5",
+        "VDD"
+      ]
+    ],
+    "width_changes": [],
+    "original_width_um": "31.9035",
+    "standardized_width_um": "31.9035",
+    "minimum_width_um": "0.22",
+    "removed_ports": [
+      "IBIAS_SRC",
+      "V5",
+      "VBN",
+      "VBP"
+    ]
+  },
+  "bpf_original_std_core": {
+    "physical_mos": 20,
+    "counts": {
+      "nfet_03v3": 10,
+      "pfet_03v3": 10
+    },
+    "ports": [
+      "GND",
+      "VOUT",
+      "VDD",
+      "VG3",
+      "VB",
+      "VB1",
+      "VG2",
+      "VG1",
+      "VIN",
+      "VB2"
+    ],
+    "supply_aliases": {
+      "vbp": "VDD"
+    },
+    "retained_auxiliary_supplies": {},
+    "body_changes": [
+      [
+        "XM9",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM10",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM11",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM12",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM13",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM14",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM15",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM16",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM17",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM18",
+        "VBP",
+        "VDD"
+      ]
+    ],
+    "width_changes": [],
+    "original_width_um": "112.2",
+    "standardized_width_um": "112.2",
+    "minimum_width_um": "0.22",
+    "removed_ports": [
+      "VBP"
+    ]
+  },
+  "bpf_vector_std_core": {
+    "physical_mos": 88,
+    "counts": {
+      "nfet_03v3": 44,
+      "pfet_03v3": 44
+    },
+    "ports": [
+      "GND",
+      "VOUT",
+      "VDD",
+      "VG3",
+      "VB",
+      "VB1",
+      "VG2",
+      "VG1",
+      "VIN",
+      "VB2",
+      "KEY_BPF10_0",
+      "KEY_BPF10_1",
+      "KEY_BPF10_2",
+      "KEY_BPF10_3",
+      "KEY_BPF10_4",
+      "KEY_BPF13_0",
+      "KEY_BPF13_1",
+      "KEY_BPF13_2",
+      "KEY_BPF13_3",
+      "KEY_BPF13_4"
+    ],
+    "supply_aliases": {
+      "vbp": "VDD"
+    },
+    "retained_auxiliary_supplies": {},
+    "body_changes": [
+      [
+        "XM7",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM8",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM9",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM10",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM11",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM12",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM13",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM14",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM15",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM48",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM49",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM50",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM51",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM52",
+        "VBP",
+        "VDD"
+      ]
+    ],
+    "width_changes": [],
+    "original_width_um": "134.043",
+    "standardized_width_um": "134.043",
+    "minimum_width_um": "0.22",
+    "removed_ports": [
+      "VBP"
+    ]
+  },
+  "bpf_mesh_std_core": {
+    "physical_mos": 92,
+    "counts": {
+      "nfet_03v3": 47,
+      "pfet_03v3": 45
+    },
+    "ports": [
+      "GND",
+      "VOUT",
+      "VDD",
+      "VG3",
+      "VB",
+      "VB1",
+      "VG2",
+      "VG1",
+      "VIN",
+      "VB2",
+      "KEY_BPF10_0",
+      "KEY_BPF10_1",
+      "KEY_BPF10_2",
+      "KEY_BPF10_3",
+      "KEY_BPF10_4",
+      "KEY_BPF13_0",
+      "KEY_BPF13_1",
+      "KEY_BPF13_2",
+      "KEY_BPF13_3",
+      "KEY_BPF13_4"
+    ],
+    "supply_aliases": {
+      "vbp": "VDD"
+    },
+    "retained_auxiliary_supplies": {},
+    "body_changes": [
+      [
+        "XM7",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM8",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM9",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM10",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM11",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM12",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM13",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM14",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM15",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM48",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM49",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM50",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM51",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM52",
+        "VBP",
+        "VDD"
+      ],
+      [
+        "XM53",
+        "VBP",
+        "VDD"
+      ]
+    ],
+    "width_changes": [],
+    "original_width_um": "202.850",
+    "standardized_width_um": "202.850",
+    "minimum_width_um": "0.22",
+    "removed_ports": [
+      "VBP"
+    ]
+  }
+}

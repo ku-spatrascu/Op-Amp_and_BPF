@@ -1,0 +1,96 @@
+* GF180MCU two-stage op-amp with keyed XM5/XM7 mesh and separate body bias
+* Reconstructed from the Xschem netlist connections shared in this conversation.
+* This is an OPEN-LOOP differential-input testbench. No VTEST is used.
+
+.include /Users/stefan/analog_ic/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest/models/ngspice/design.ngspice
+.lib /Users/stefan/analog_ic/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest/models/ngspice/sm141064.ngspice typical
+
+* Original op-amp transistor topology, excluding replaced XM5 and XM7
+XM1 net6 net7 net3 GND nmos_3p3 W=0.88u L=0.56u
+XM2 net4 net8 net3 GND nmos_3p3 W=0.88u L=0.56u
+XM3 net6 net6 net5 net5 pmos_3p3 W=0.88u L=0.56u
+XM4 net4 net6 net5 net5 pmos_3p3 W=0.88u L=0.56u
+XM6 net1 net1 GND GND nmos_3p3 W=0.88u L=0.28u
+XM8 net2 net1 GND GND nmos_3p3 W=0.88u L=0.28u
+
+C1 net2 net4 300f
+C2 net2 GND 10f
+
+* Sources for op-amp and differential small-signal test
+V1 net5 GND DC 3
+I0 net5 net1 9.6u
+V2 net8 GND DC 1.2 AC 1
+* V3 removed
+RFB net2 net7 1
+* Digital key-control logic rails (all set to 3 V for the correct keys)
+V4 net12 GND DC 3
+V5 net9 GND DC 3
+VK net10 GND DC 3
+VK1 net11 GND DC 3
+
+* Independent body voltages applied ONLY to the replacement mesh devices
+VBN vb_n GND DC 0
+VBP vb_p GND DC 3
+
+* Exact Xschem mesh terminal ordering:
+* VDD K0 K1 B G K2 D K3 K4 VSS S
+* XM7 correct key 11001: K0=1, K1=1, K2=0, K3=0, K4=1
+x1 net12 net11 net11 vb_p net4 GND net2 GND net11 GND net5 xm7_mesh
+* XM5 correct key 01001: K0=0, K1=1, K2=0, K3=0, K4=1
+x2 net9 GND net10 vb_n net1 GND net3 GND net10 GND GND xm5_mesh
+
+.subckt cmos_inverter VDD KB K VSS
+XM14 KB K VSS VSS nmos_3p3 W=0.22u L=0.28u
+XM15 KB K VDD VDD pmos_3p3 W=0.22u L=0.28u
+.ends cmos_inverter
+
+.subckt transmission_gate VDD ENB B A VSS EN
+XM11 A ENB B VDD pmos_3p3 W=0.22u L=0.28u
+XM1 B EN A VSS nmos_3p3 W=0.22u L=0.28u
+.ends transmission_gate
+
+.subckt key_mux BIAS OFF K OUT VDD VSS
+x1 VDD net1 K VSS cmos_inverter
+x2 VDD net1 OUT BIAS VSS K transmission_gate
+x3 VDD K OUT OFF VSS net1 transmission_gate
+.ends key_mux
+
+.subckt xm7_mesh VDD K0 K1 B G K2 D K3 K4 VSS S
+x1 G net3 K0 net2 VDD VSS key_mux
+x2 G net3 K1 net1 VDD VSS key_mux
+x3 G net3 K2 net5 VDD VSS key_mux
+x4 G S K3 net6 VDD VSS key_mux
+x5 G S K4 net7 VDD VSS key_mux
+XM1 D net2 net3 B pmos_3p3 L=0.28u W=8.9646u
+XM2 D net1 net3 B pmos_3p3 L=0.28u W=5u
+XM3 D net5 net3 B pmos_3p3 L=0.28u W=17u
+XM4 net3 net6 S B pmos_3p3 L=0.28u W=8u
+XM5 net3 net7 S B pmos_3p3 L=0.28u W=23.7944u
+.ends xm7_mesh
+
+.subckt xm5_mesh VDD K0 K1 B G K2 D K3 K4 VSS S
+XM50 D net2 net3 B nmos_3p3 L=0.28u W=0.5u
+XM51 D net1 net3 B nmos_3p3 L=0.28u W=1.9195u
+XM52 D net5 net3 B nmos_3p3 L=0.28u W=0.5u
+XM53 net3 net6 S B nmos_3p3 L=0.28u W=2u
+XM54 net3 net7 S B nmos_3p3 L=0.28u W=1.625u
+x1 G net3 K0 net2 VDD VSS key_mux
+x2 G net3 K1 net1 VDD VSS key_mux
+x3 G net3 K2 net5 VDD VSS key_mux
+x4 G S K3 net6 VDD VSS key_mux
+x5 G S K4 net7 VDD VSS key_mux
+.ends xm5_mesh
+
+.control
+op
+print v(net5) v(net1) v(net3) v(net6) v(net4) v(net2)
+print i(v1) i(vbn) i(vbp)
+
+ac dec 100 10 1e9
+let differential_gain = v(net2)/(v(net8)-v(net7))
+let gain_mag = mag(differential_gain)
+let gain_db = db(differential_gain)
+meas ac gain_vv FIND gain_mag AT=10
+meas ac unity_freq WHEN gain_db=0 FALL=1
+.endc
+.end

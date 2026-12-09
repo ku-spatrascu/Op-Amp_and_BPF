@@ -1,0 +1,3 @@
+source /opt/local/share/xschem/xschemrc
+
+append XSCHEM_LIBRARY_PATH :$env(HOME)/analog_ic/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest/cells/xschem/symbols
